@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff5f3">
+  <meta name="robots" content="noindex, nofollow">
+  <title>A little love, every day</title>
+  <style>
+    :root {
+      --ink: #65474e;
+      --muted: #82666c;
+      --rose: #a65f76;
+      --line: #efd9dd;
+      --paper: #fffdf9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 62px 20px;
+      position: relative;
+      isolation: isolate;
+      color: var(--ink);
+      background: radial-gradient(ellipse at 13% 12%, #fbe2e7 0, transparent 42%),
+                  radial-gradient(ellipse at 88% 86%, #e5ecdb 0, transparent 44%),
+                  linear-gradient(135deg, #fff7f1, #fdf1f4 72%, #f8f3ec);
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+    .garden {
+      position: fixed;
+      pointer-events: none;
+      z-index: -1;
+      width: clamp(125px, 27vw, 350px);
+      opacity: .78;
+    }
+    .garden.top { top: -10px; left: -14px; transform: rotate(180deg); }
+    .garden.bottom { bottom: -10px; right: -14px; }
+    .note {
+      width: min(100%, 590px);
+      text-align: center;
+      padding: 43px clamp(23px, 6vw, 66px) 40px;
+      background: rgba(255,253,249,.94);
+      border: 1px solid #f1dce1;
+      border-radius: 30px;
+      box-shadow: 0 20px 65px #865a6314, 0 3px 12px #865a6308;
+      position: relative;
+    }
+    .note::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid #f5e5e5;
+      border-radius: 23px;
+      pointer-events: none;
+    }
+    .eyebrow {
+      margin: 7px 0 12px;
+      font: 600 10px/1.5 system-ui, sans-serif;
+      letter-spacing: .23em;
+      text-transform: uppercase;
+      color: var(--rose);
+    }
+    .flower { display: block; width: 55px; height: 55px; margin: 0 auto 4px; }
+    .date { margin: 0; color: var(--muted); font-size: 14px; font-style: italic; }
+    .message {
+      font-weight: normal;
+      font-size: clamp(27px, 5.7vw, 39px);
+      line-height: 1.4;
+      letter-spacing: -.025em;
+      margin: 25px 0 30px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      text-wrap: pretty;
+    }
+    .message.appear { animation: appear .85s ease both; }
+    @keyframes appear { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .divider { display: flex; gap: 12px; align-items: center; justify-content: center; color: #b87d8d; font-size: 14px; margin: 0 auto 22px; width: 72%; }
+    .divider::before, .divider::after { content: ''; height: 1px; background: var(--line); flex: 1; }
+    .timer-heading { margin: 0 0 14px; color: var(--muted); font: 500 12px/1.4 system-ui, sans-serif; letter-spacing: .06em; }
+    .clock { display: flex; align-items: flex-start; justify-content: center; gap: clamp(5px, 2vw, 12px); font-variant-numeric: tabular-nums; }
+    .unit { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+    .number {
+      min-width: 57px;
+      padding: 10px 8px;
+      color: #89576a;
+      font-size: clamp(23px, 5vw, 28px);
+      line-height: 1;
+      border-radius: 12px;
+      background: #f9e9ed;
+      border: 1px solid #f3dce3;
+    }
+    .unit-label { color: var(--muted); font: 500 9px/1.2 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .12em; }
+    .colon { margin-top: 10px; color: #ba8997; font-size: 25px; line-height: 1; }
+    .signoff { color: var(--muted); margin: 26px 0 0; font-size: 13px; font-style: italic; }
+    @media (max-width: 380px) {
+      .note { padding-inline: 20px; }
+      .number { min-width: 49px; }
+      .clock { gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .message.appear { animation: none; } }
+  </style>
+</head>
+<body>
+  <!-- Hand-drawn-style botanical decorations, built into this file. -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <g id="bloom">
+        <g fill="currentColor" stroke="#fdf7f3" stroke-width="1.3">
+          <ellipse cy="-13" rx="10" ry="15"/><ellipse cy="-13" rx="10" ry="15" transform="rotate(72)"/>
+          <ellipse cy="-13" rx="10" ry="15" transform="rotate(144)"/><ellipse cy="-13" rx="10" ry="15" transform="rotate(216)"/>
+          <ellipse cy="-13" rx="10" ry="15" transform="rotate(288)"/>
+        </g>
+        <circle r="7" fill="#e7c58d"/><circle r="2" fill="#b88b64"/>
+      </g>
+      <g id="sprig" fill="none" stroke="#8caa8b" stroke-width="2.5" stroke-linecap="round">
+        <path d="M0 0 Q20 -48 0 -100"/>
+        <g fill="#b8cbb0" stroke="none">
+          <path d="M11 -22 Q-19 -24 -22 -51 Q2 -48 11 -22"/>
+          <path d="M12 -43 Q38 -49 42 -72 Q17 -71 12 -43"/>
+          <path d="M8 -66 Q-17 -70 -22 -91 Q2 -91 8 -66"/>
+          <path d="M3 -84 Q18 -96 11 -115 Q-5 -107 3 -84"/>
+        </g>
+      </g>
+      <g id="bouquet">
+        <path d="M312 318 Q205 251 163 132 M312 318 Q269 177 284 87 M312 318 Q172 304 78 242 M312 318 Q208 208 223 172" fill="none" stroke="#93a98b" stroke-width="2.5" stroke-linecap="round"/>
+        <use href="#sprig" transform="translate(294 310) rotate(-63) scale(1.7)"/>
+        <use href="#sprig" transform="translate(300 304) rotate(10) scale(1.75)"/>
+        <use href="#sprig" transform="translate(265 275) rotate(-37) scale(1.35)"/>
+        <use href="#sprig" transform="translate(282 294) rotate(-88) scale(1.1)"/>
+        <use href="#bloom" transform="translate(163 132) rotate(-12) scale(1.37)" style="color:#e6a7bb"/>
+        <use href="#bloom" transform="translate(284 87) rotate(12) scale(.92)" style="color:#f1c5aa"/>
+        <use href="#bloom" transform="translate(78 242) rotate(20) scale(1.02)" style="color:#e8b5c7"/>
+        <use href="#bloom" transform="translate(223 172) rotate(31) scale(.79)" style="color:#d8c4e3"/>
+        <use href="#bloom" transform="translate(199 269) scale(.58)" style="color:#f2c5b4"/>
+        <g fill="#e7acba"><circle cx="109" cy="161" r="3"/><circle cx="241" cy="103" r="4"/><circle cx="53" cy="193" r="3"/></g>
+      </g>
+    </defs>
+  </svg>
+  <svg class="garden top" viewBox="0 0 320 320" aria-hidden="true"><use href="#bouquet"/></svg>
+  <svg class="garden bottom" viewBox="0 0 320 320" aria-hidden="true"><use href="#bouquet"/></svg>
+
+  <main class="note">
+    <svg class="flower" viewBox="-32 -32 64 64" aria-hidden="true"><use href="#bloom" style="color:#e9b3c3"/></svg>
+    <p class="eyebrow" id="dedication">A little love, every day</p>
+    <p class="date" id="date"></p>
+    <h1 class="message" id="message" aria-live="polite">No matter what day it is, I'm always glad it's you.</h1>
+    <div class="divider" aria-hidden="true">♡</div>
+    <p class="timer-heading">Until your next little love note</p>
+    <div class="clock" role="timer" aria-label="Time until the next love note" aria-live="off">
+      <div class="unit"><span class="number" id="hours">00</span><span class="unit-label">Hours</span></div>
+      <span class="colon" aria-hidden="true">:</span>
+      <div class="unit"><span class="number" id="minutes">00</span><span class="unit-label">Minutes</span></div>
+      <span class="colon" aria-hidden="true">:</span>
+      <div class="unit"><span class="number" id="seconds">00</span><span class="unit-label">Seconds</span></div>
+    </div>
+    <p class="signoff" id="signoff">With all my love, always.</p>
+  </main>
+
+  <script>
+    // ==========================================================
+    // PERSONALIZE THESE FIVE SETTINGS, THEN SAVE index.html.
+    // ==========================================================
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSb6wqFuBEFFazO8jJx5w35BVgKl9YuvvR6NkvlT8Aqjp3rAiUECVDLg3K1SyC76Byk4ETNZAxqkvHq/pub?gid=0&single=true&output=csv"; // Paste your published Google Sheets CSV link here.
+    const TIME_ZONE = "America/Chicago"; // Both visitors use the same midnight.
+    const DEDICATION = "A little love, every day";
+    const SIGNOFF = "With all my love, always.";
+    const DEFAULT_MESSAGE = "No matter what day it is, I'm always glad it's you.";
+    // ==========================================================
+
+    const $ = id => document.getElementById(id);
+    $("dedication").textContent = DEDICATION;
+    $("signoff").textContent = SIGNOFF;
+    $("message").textContent = DEFAULT_MESSAGE;
+
+    const keyFormatter = new Intl.DateTimeFormat("en-US", {
+      timeZone: TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit"
+    });
+    const displayFormatter = new Intl.DateTimeFormat("en-US", {
+      timeZone: TIME_ZONE, weekday: "long", month: "long", day: "numeric"
+    });
+    function dateKey(timestamp) {
+      const parts = Object.fromEntries(keyFormatter.formatToParts(timestamp).map(p => [p.type, p.value]));
+      return `${parts.year}-${parts.month}-${parts.day}`;
+    }
+
+    // Find the actual next midnight in the chosen timezone, even on DST days.
+    function nextMidnight(now) {
+      const today = dateKey(now);
+      let low = now, high = now + 27 * 60 * 60 * 1000;
+      while (high - low > 1) {
+        const mid = Math.floor((low + high) / 2);
+        if (dateKey(mid) === today) low = mid;
+        else high = mid;
+      }
+      return high;
+    }
+
+    // Read CSV correctly even when notes contain commas, quotes, or line breaks.
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], field = "", quoted = false;
+      text = text.replace(/^\uFEFF/, "");
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        if (quoted) {
+          if (char === '"' && text[i + 1] === '"') { field += '"'; i++; }
+          else if (char === '"') quoted = false;
+          else field += char;
+        } else if (char === '"' && field === "") quoted = true;
+        else if (char === ',') { row.push(field); field = ""; }
+        else if (char === '\n' || char === '\r') {
+          if (char === '\r' && text[i + 1] === '\n') i++;
+          row.push(field); rows.push(row); row = []; field = "";
+        } else field += char;
+      }
+      if (quoted) throw new Error("Incomplete quoted CSV field.");
+      if (row.length || field !== "") { row.push(field); rows.push(row); }
+      return rows;
+    }
+
+    function normalizeDate(value) {
+      const raw = String(value || "").trim();
+      let y, m, d;
+      if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(raw)) [y,m,d] = raw.split("-").map(Number);
+      else if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(raw)) [m,d,y] = raw.split("/").map(Number);
+      else return null;
+      const check = new Date(Date.UTC(y, m - 1, d));
+      if (check.getUTCFullYear() !== y || check.getUTCMonth() !== m - 1 || check.getUTCDate() !== d) return null;
+      return `${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+    }
+
+    function readNotes(csv) {
+      const rows = parseCSV(csv);
+      const headers = (rows.shift() || []).map(s => s.trim().toLowerCase());
+      const dateCol = headers.indexOf("date"), messageCol = headers.indexOf("message");
+      if (dateCol === -1 || messageCol === -1) throw new Error("The sheet must have Date and Message column headers.");
+      const map = new Map();
+      for (const row of rows) {
+        const date = normalizeDate(row[dateCol]), message = (row[messageCol] || "").trim();
+        if (date && message) map.set(date, message);
+      }
+      return map;
+    }
+
+    let notes = new Map(), activeDate = "", midnight = 0, loading = false;
+    const cacheKey = "daily-love-notes-v1:" + SHEET_CSV_URL;
+    if (SHEET_CSV_URL) {
+      try { notes = new Map(JSON.parse(localStorage.getItem(cacheKey) || "[]")); }
+      catch { /* Site still works without local storage. */ }
+    }
+
+    function showNote(today) {
+      // Never display a future note. If today is blank, keep the last dated note.
+      const prior = [...notes.keys()].filter(day => day <= today).sort().pop();
+      const message = notes.get(today) || notes.get(prior) || DEFAULT_MESSAGE;
+      if ($("message").textContent !== message) {
+        const element = $("message");
+        element.classList.remove("appear");
+        element.textContent = message; // Treat notes as plain text, not HTML.
+        void element.offsetWidth;
+        element.classList.add("appear");
+      }
+    }
+
+    async function refreshNotes() {
+      if (!SHEET_CSV_URL || loading) return;
+      loading = true;
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
+      try {
+        const url = new URL(SHEET_CSV_URL);
+        url.searchParams.set("_", Date.now()); // Ask for fresh published data.
+        const response = await fetch(url, { cache: "no-store", signal: controller.signal });
+        if (!response.ok) throw new Error(`Google Sheets returned ${response.status}.`);
+        notes = readNotes(await response.text());
+        try { localStorage.setItem(cacheKey, JSON.stringify([...notes])); } catch {}
+        showNote(dateKey(Date.now()));
+      } catch (error) {
+        // Keep the last successfully loaded notes if Google is temporarily unavailable.
+        console.warn("Could not load love notes. Check the published CSV URL.", error);
+      } finally {
+        clearTimeout(timeout);
+        loading = false;
+      }
+    }
+
+    function tick() {
+      const now = Date.now();
+      const today = dateKey(now);
+      if (today !== activeDate) {
+        activeDate = today;
+        midnight = nextMidnight(now);
+        $("date").textContent = displayFormatter.format(now);
+        showNote(today); // Switch instantly using already loaded notes.
+        refreshNotes(); // Also check for any last-minute edits.
+      }
+      const remaining = Math.max(0, Math.ceil((midnight - now) / 1000));
+      $("hours").textContent = String(Math.floor(remaining / 3600)).padStart(2, "0");
+      $("minutes").textContent = String(Math.floor(remaining / 60) % 60).padStart(2, "0");
+      $("seconds").textContent = String(remaining % 60).padStart(2, "0");
+    }
+
+    tick();
+    setInterval(tick, 250);
+    setInterval(refreshNotes, 5 * 60 * 1000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) { tick(); refreshNotes(); }
+    });
+  </script>
+</body>
+</html>
